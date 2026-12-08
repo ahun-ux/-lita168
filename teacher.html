@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>老師後台・利他行動168</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e4f1ef,#0f2329);--card:light-dark(#ffffff,#163039);--ink:light-dark(#1d3a48,#e9f4f2);--mute:light-dark(#4f6a74,#a7c1c4);--line:light-dark(#cfe2df,#2a4952);--panel:light-dark(#eef7f5,#1c3b45);--seal:light-dark(#e2523b,#ff8a73);--ind:light-dark(#18777c,#86d8d3);--leaf:light-dark(#b9d765,#5f7f2c)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;line-height:1.2;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.box{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:18px 20px;box-shadow:4px 4px 0 var(--ink)}
+.btn{height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:var(--card);font-weight:700}
+.btn.main{background:var(--seal);color:#fff;box-shadow:3px 3px 0 var(--ink)}
+.login{max-width:420px;margin:10vh auto 0;display:grid;gap:14px}
+.login input{height:48px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:var(--card);font-size:16px}
+#lerr{color:var(--seal);min-height:1.6em;margin:0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:20px}
+.head h1{font-size:clamp(30px,4.6vw,44px)}
+.head p{margin:4px 0 0;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.acts label{display:flex;align-items:center;gap:6px;font-size:15px;min-height:44px}
+.acts input[type=checkbox]{width:20px;height:20px;accent-color:var(--seal)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:22px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.track{height:22px;border-radius:999px;background:var(--panel);overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px;background:var(--c)}
+.row b{text-align:end}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+.r{text-align:end}
+td small{color:var(--mute)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-inline-end:6px}
+.wide{margin-top:24px}
+.wide table{min-width:900px}
+details summary{cursor:pointer;color:var(--ind);font-size:14px}
+details p{margin:4px 0;font-size:14px}
+td button{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px}
+#msg{color:var(--mute);font-size:14px}
+.empty{color:var(--mute);padding:20px 0}
+@media(max-width:600px){.row{grid-template-columns:5em minmax(0,1fr) 4.5em}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <form class="box login" id="login">
+  <h1>老師後台</h1>
+  <p style="margin:0;color:var(--mute)">利他行動 168 審查會：輸入密碼查看學生送出的審查結果。</p>
+  <input type="password" id="pw" placeholder="密碼" autocomplete="current-password" required aria-label="密碼">
+  <button class="btn main" type="submit" id="lbtn">登入</button>
+  <p id="lerr" role="alert"></p>
+ </form>
+
+ <main id="app" hidden>
+  <div class="head">
+   <div><h1>全班審查結果</h1><p id="sum">讀取中…</p></div>
+   <div class="acts">
+    <label><input type="checkbox" id="dedupe" checked>同名只算最後一筆</label>
+    <button class="btn" id="refresh" type="button">重新整理</button>
+    <button class="btn" id="csv" type="button">下載 CSV</button>
+    <button class="btn" id="logout" type="button">登出</button>
+   </div>
+  </div>
+  <div class="grid">
+   <div class="box"><h2>平均獎勵金（萬元）</h2><div id="bars"></div><p style="margin:8px 0 0;font-size:14px;color:var(--mute)">色條是全班平均給的金額，滿格為上限 68 萬；右側是「平均 / 申請金額」。</p></div>
+   <div class="box"><h2>各案彙整</h2><div class="scroll"><table><thead><tr><th>提案</th><th class="r">平均分數</th><th class="r">給全額</th><th class="r">不補助</th></tr></thead><tbody id="agg"></tbody></table></div></div>
+  </div>
+  <div class="box wide"><h2>每位委員</h2><div class="scroll"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div><p id="msg"></p></div>
+ </main>
+</div>
+
+<script>
+{
+const P=[
+ {id:'farm',s:'農機',name:'青農共享農機互助站',req:68},
+ {id:'care',s:'接駁',name:'山村共乘接駁＋長照送餐',req:68},
+ {id:'cat',s:'石虎',name:'石虎友善農田行動',req:60},
+ {id:'cafe',s:'咖啡館',name:'自家咖啡館品牌升級',req:68},
+ {id:'meal',s:'共餐',name:'社區共餐與青銀共學',req:50},
+ {id:'sea',s:'海廢',name:'漁村海廢再製工坊',req:68},
+ {id:'fair',s:'市集',name:'週末市集嘉年華',req:68},
+ {id:'move',s:'移居',name:'空屋盤點與移居媒合',req:55}];
+const C=['#2a9d9f','#f26b4f','#6aa337','#e0a21b','#e2689a','#3f7fbf','#8e6bbf','#c27a3a'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='lita168-teacher';
+let pw='',subs=[];
+try{pw=sessionStorage.getItem(KEY)||''}catch(e){}
+
+async function call(extra){
+ const r=await fetch('/api/teacher',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw,...extra})});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok)throw Object.assign(new Error(d.error||'error'),{code:d.error,status:r.status});
+ return d}
+
+function rows(){
+ let list=subs.slice().sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+ if($('dedupe').checked){const seen=new Set();list=list.filter(s=>{const k=String(s.data.name||'').trim();if(!k)return true;if(seen.has(k))return false;seen.add(k);return true})}
+ return list}
+const num=v=>{const n=parseFloat(v);return Number.isFinite(n)?n:null};
+const avg=a=>a.length?Math.round(a.reduce((t,n)=>t+n,0)/a.length*10)/10:null;
+const when=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})};
+
+function render(){
+ const L=rows();
+ $('sum').textContent=subs.length?`共 ${subs.length} 筆送出${$('dedupe').checked&&L.length!==subs.length?`，同名合併後 ${L.length} 位委員`:''}。`:'還沒有人送出。';
+ $('bars').innerHTML=P.map((p,i)=>{const a=avg(L.map(s=>num(s.data[p.id+'_amount'])).filter(n=>n!==null));
+  return `<div class="row" style="--c:${C[i]}"><span>${p.s}</span><span class="track"><i style="width:${a===null?0:a/68*100}%"></i></span><b class="num">${a===null?'–':a} / ${p.req}</b></div>`}).join('');
+ $('agg').innerHTML=P.map((p,i)=>{const sc=L.map(s=>num(s.data[p.id+'_score'])).filter(n=>n!==null),am=L.map(s=>num(s.data[p.id+'_amount'])).filter(n=>n!==null);
+  return `<tr style="--c:${C[i]}"><td><span class="dot"></span>${p.name}</td><td class="r num">${avg(sc)??'–'}</td><td class="r num">${am.filter(n=>n>=p.req).length}</td><td class="r num">${am.filter(n=>n===0).length}</td></tr>`}).join('');
+ $('th').innerHTML='<tr><th>委員</th><th>送出時間</th><th class="r">已分配</th>'+P.map(p=>`<th class="r">${p.s}</th>`).join('')+'<th></th></tr>';
+ $('tb').innerHTML=L.length?L.map(s=>{const d=s.data,notes=P.filter(p=>String(d[p.id+'_note']||'').trim());
+  return `<tr><td><b>${esc(d.name||'（未填）')}</b>${notes.length?`<details><summary>審查意見</summary>${notes.map(p=>`<p><b>${p.s}</b>：${esc(d[p.id+'_note'])}</p>`).join('')}</details>`:''}</td><td class="num">${esc(when(s.created_at))}</td><td class="r num">${esc(d.used??'')}</td>${P.map(p=>`<td class="r num">${esc(d[p.id+'_score']??'–')}<br><small>${esc(d[p.id+'_amount']??0)} 萬</small></td>`).join('')}<td><button type="button" data-del="${esc(s.id)}">刪除</button></td></tr>`}).join(''):`<tr><td colspan="${P.length+4}" class="empty">學生按下「送出審查結果」後會出現在這裡。</td></tr>`}
+
+async function load(){
+ $('sum').textContent='讀取中…';
+ try{const d=await call();subs=Array.isArray(d.submissions)?d.submissions:[];$('login').hidden=true;$('app').hidden=false;render();return true}
+ catch(e){
+  if(e.code==='password'){try{sessionStorage.removeItem(KEY)}catch(_){}pw='';$('app').hidden=true;$('login').hidden=false;$('lerr').textContent='密碼不正確。';}
+  else if(e.code==='config'){$('login').hidden=false;$('app').hidden=true;$('lerr').textContent='後台尚未設定完成：請在 Netlify 設定 TEACHER_PASSWORD 與 NETLIFY_API_TOKEN 後重新部署。'}
+  else{$('lerr').textContent='讀取失敗，請稍後再試。';$('sum').textContent='讀取失敗，請按重新整理。'}
+  return false}}
+
+$('login').addEventListener('submit',async e=>{e.preventDefault();pw=$('pw').value;$('lerr').textContent='';$('lbtn').disabled=true;
+ if(await load()){try{sessionStorage.setItem(KEY,pw)}catch(_){}}$('lbtn').disabled=false});
+$('refresh').addEventListener('click',load);
+$('dedupe').addEventListener('change',render);
+$('logout').addEventListener('click',()=>{try{sessionStorage.removeItem(KEY)}catch(_){}pw='';subs=[];$('app').hidden=true;$('login').hidden=false;$('pw').value=''});
+$('tb').addEventListener('click',async e=>{const b=e.target.closest('button[data-del]');if(!b)return;
+ if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='確定刪除？';setTimeout(()=>{b.dataset.armed='';b.textContent='刪除'},3000);return}
+ b.disabled=true;try{const d=await call({action:'delete',id:b.dataset.del});subs=d.submissions||[];render();$('msg').textContent='已刪除一筆。'}catch(err){b.disabled=false;$('msg').textContent='刪除失敗。'}});
+$('csv').addEventListener('click',()=>{
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const head=['委員','送出時間','已分配'].concat(P.flatMap(p=>[p.name+' 分數',p.name+' 獎勵金',p.name+' 意見']));
+ const lines=[head.map(q).join(',')].concat(rows().map(s=>{const d=s.data;return [d.name,when(s.created_at),d.used].concat(P.flatMap(p=>[d[p.id+'_score'],d[p.id+'_amount'],d[p.id+'_note']])).map(q).join(',')}));
+ const blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='利他行動168_審查結果.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
+if(pw)load();
+}
+</script>
+</body>
+</html>
