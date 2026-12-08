@@ -29,6 +29,162 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
+<div id="sumView">
+<style>
+[hidden]{display:none!important}
+.sv h2{font-size:clamp(28px,4vw,42px)}
+.sv .kick{display:inline-block;background:var(--sun);color:#3b2a00;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700;margin-bottom:12px}
+.shero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 40px;align-items:center}
+@media(max-width:760px){.shero{grid-template-columns:minmax(0,1fr)}}
+.shero h1{font-size:clamp(34px,5.4vw,56px)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.tags span{font-family:"Huninn","Noto Sans TC",sans-serif;font-size:22px;padding:4px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--card);box-shadow:3px 3px 0 var(--ink)}
+.quote{font-size:clamp(20px,2.4vw,26px);line-height:1.5;margin:8px 0 0;font-family:"Huninn","Noto Sans TC",sans-serif}
+.quote s{color:var(--mute)}
+.quote mark{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--sun) 75%,transparent) 55%);color:inherit}
+.real{margin-top:18px;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:14px 18px;box-shadow:4px 4px 0 var(--seal);font-size:17px}
+.real b{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;font-size:24px;color:var(--seal);display:block}
+.venn{width:100%;height:auto;max-height:420px;display:block}
+.venn text{font-family:"Huninn","Noto Sans TC",sans-serif;stroke:none;paint-order:normal}
+.venn .lb text{font-size:34px;fill:#fff}.venn .ct text{font-size:21px;fill:#3b2a00}
+.sec{border-top:2px dashed var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 40px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.sec p{max-width:62ch}
+.route{list-style:none;margin:0;padding:0;display:grid;gap:14px;position:relative}
+.route li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:12px 16px;box-shadow:4px 4px 0 var(--c)}
+.route li::before{content:attr(data-i);width:52px;height:52px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:24px "Huninn","Noto Sans TC",sans-serif}
+.route b{display:block;font-size:18px}
+.route span{color:var(--mute);font-size:15px}
+.ladder{display:grid;gap:10px}
+.rung{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px;align-items:center;padding:12px 16px;border-radius:18px;border:2px solid var(--ink);background:var(--card)}
+.rung b{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;font-size:24px}
+.rung.k{background:color-mix(in srgb,var(--leaf) 55%,var(--card))}
+.rung.o{background:color-mix(in srgb,var(--leaf) 28%,var(--card))}
+.rung.h{border-style:dashed}
+.rung.g{border-style:dashed;color:var(--mute)}
+.rung.b2{border-style:dotted;color:var(--mute);background:transparent}
+.scale2{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);font-weight:700;margin-bottom:6px}
+.note2{margin-top:16px;padding:14px 18px;border-radius:18px;background:var(--card);border:2px solid var(--seal)}
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.quad div{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:18px;box-shadow:4px 4px 0 var(--c);min-height:130px}
+.quad b{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;font-size:28px;color:var(--c);display:block}
+.quad span{font-size:16px}
+.quad small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.formula{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;font-family:"Huninn","Noto Sans TC",sans-serif;font-size:clamp(22px,3vw,30px)}
+.formula label{display:grid;gap:4px;font-size:14px;font-family:"Noto Sans TC",sans-serif;font-weight:700;color:var(--mute)}
+.formula input{width:5.5em;height:52px;border-radius:16px;border:2px solid var(--ink);background:var(--card);text-align:center;font:24px "Huninn","Noto Sans TC",sans-serif;color:var(--ink)}
+.formula .op{padding-bottom:10px}
+.formula output{background:var(--sun);color:#3b2a00;border:2px solid var(--ink);border-radius:16px;padding:6px 16px;box-shadow:3px 3px 0 var(--ink)}
+.fbig{font-size:clamp(20px,2.4vw,26px);font-family:"Huninn","Noto Sans TC",sans-serif;margin:20px 0 0;line-height:1.5}
+.fbig s{color:var(--mute)}
+.go{background:var(--ink);color:var(--bg);text-align:center}
+.go h2{color:var(--bg)}
+.thx{max-width:44em;margin:14px auto 0;font-size:clamp(17px,1.8vw,19px);line-height:1.8;color:color-mix(in srgb,var(--bg) 88%,var(--ink))}
+.nxt{margin:32px 0 0;font-size:20px;color:var(--sun)}
+.checks{list-style:none;padding:0;margin:18px auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:900px}
+.checks li{background:color-mix(in srgb,var(--bg) 14%,transparent);border:2px solid var(--bg);border-radius:999px;padding:6px 16px}
+.gobtn{display:inline-flex;align-items:center;height:60px;padding:0 36px;border-radius:999px;background:var(--seal);color:#fff;font-weight:700;font-size:20px;text-decoration:none;border:2px solid var(--bg);box-shadow:4px 4px 0 var(--sun)}
+.gobtn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sun)}
+.back{display:inline-block;margin-bottom:12px;color:var(--ind2);font-weight:700;text-decoration:none;min-height:44px;line-height:44px}
+</style>
+<section class="band sv">
+ <div class="wrap shero">
+  <div>
+   <span class="kick">課程最後一天</span>
+   <h1>地方創生<br>課程重點回顧</h1>
+   <div class="tags"><span>#人口</span><span>#產業</span><span>#留下來</span></div>
+   <p class="quote">不只是<s>「怎麼把人留下來」</s>，<br>而是<mark>「一個人為什麼能夠在這裡生活下去？」</mark></p>
+   <div class="real">其中最現實的一個問題就是：<b>「我留在這裡，靠什麼生活？」</b></div>
+  </div>
+  <svg class="venn" viewBox="0 0 440 420" role="img" aria-label="人口、產業、留下來三個圓圈交疊，交集是生活下去">
+   <g opacity=".82"><circle cx="160" cy="160" r="118" fill="#2a9d9f"/><circle cx="280" cy="160" r="118" fill="#f26b4f"/><circle cx="220" cy="262" r="118" fill="#7fb83f"/></g>
+   <g fill="none" stroke="#fff" stroke-width="3" opacity=".7"><circle cx="160" cy="160" r="118"/><circle cx="280" cy="160" r="118"/><circle cx="220" cy="262" r="118"/></g>
+   <g fill="#fff" class="lb" text-anchor="middle"><text x="118" y="128">人口</text><text x="322" y="128">產業</text><text x="220" y="336">留下來</text></g>
+   <circle cx="220" cy="196" r="50" fill="#f6c445" stroke="#fff" stroke-width="4"/>
+   <g fill="#3b2a00" class="ct" text-anchor="middle"><text x="220" y="190">生活</text><text x="220" y="215">下去</text></g>
+  </svg>
+ </div>
+</section>
+
+<section class="band sv sec">
+ <div class="wrap two">
+  <div>
+   <span class="kick">那個地方，到底怎麼了？</span>
+   <h2>在提出解方以前，我們有沒有真的找到問題？</h2>
+   <p>如果我們連「誰的問題」都不知道，怎麼會知道要解決什麼？</p>
+   <p>一個地方有不同的人共同在此生活，他們的需求可能不同，甚至互相衝突。</p>
+  </div>
+  <ol class="route">
+   <li data-i="1" style="--c:#2a9d9f"><div><b>先盤點「誰跟這件事有關？」</b><span>居民、長輩、青年、店家、農民、公所、外地人……</span></div></li>
+   <li data-i="2" style="--c:#e0a21b"><div><b>再理解「不同的人怎麼看這件事？」</b><span>同一件事，對不同的人可能是機會，也可能是困擾。</span></div></li>
+   <li data-i="3" style="--c:#f26b4f"><div><b>最後才判斷「真正需要解決的是什麼？」</b><span>找到問題的根，而不是只處理表面症狀。</span></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band sv sec">
+ <div class="wrap two">
+  <div>
+   <span class="kick">從「我覺得」到「我知道」</span>
+   <h2>原因，是最容易被我們自己腦補的</h2>
+   <div class="note2"><b>「我覺得」可以是起點；不可以是提案的證據。</b><br>用問題樹一層一層爬梳：每一個「因為」，都要問它屬於哪一種。</div>
+  </div>
+  <div>
+   <div class="scale2"><span>越可靠</span><span>越要小心</span></div>
+   <div class="ladder">
+    <div class="rung k"><b>事實</b><span>有資料可以支持</span></div>
+    <div class="rung o"><b>觀察</b><span>真的看見過</span></div>
+    <div class="rung h"><b>聽說</b><span>別人說的</span></div>
+    <div class="rung g"><b>推測</b><span>我自己認為</span></div>
+    <div class="rung b2"><b>偏見</b><span>我甚至沒發現自己在預設</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band sv sec">
+ <div class="wrap two">
+  <div>
+   <span class="kick">地方調查的四個象限</span>
+   <h2>把「我覺得」變成「我知道」</h2>
+   <p>四種方法互相補位：數字告訴你規模，現場告訴你樣貌，訪談告訴你想法，行為告訴你真相。</p>
+  </div>
+  <div class="quad">
+   <div style="--c:#2a9d9f"><b>數字</b><span>資料</span><small>人口統計、產值、就業、交通班次</small></div>
+   <div style="--c:#6aa337"><b>觀察</b><span>現場</span><small>親自走一趟，看見真實的樣子</small></div>
+   <div style="--c:#e0a21b"><b>訪談</b><span>問人</span><small>聽不同的人怎麼說</small></div>
+   <div style="--c:#f26b4f"><b>行為</b><span>不要只相信嘴巴</span><small>看人們實際上怎麼做</small></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sv sec">
+ <div class="wrap">
+  <span class="kick">關鍵公式</span>
+  <h2>預算是算出來的，不是喊出來的</h2>
+  <div class="formula" style="margin-top:20px">
+   <label>單價（元）<input id="fu" type="number" inputmode="numeric" value="80" min="0"></label><span class="op">×</span>
+   <label>數量<input id="fq" type="number" inputmode="numeric" value="40" min="0"></label><span class="op">×</span>
+   <label>次數<input id="fn" type="number" inputmode="numeric" value="75" min="0"></label><span class="op">=</span>
+   <label>小計<output id="fo">240,000 元</output></label>
+  </div>
+  <p style="color:var(--mute);margin:10px 0 0;font-size:15px">試算範例：社區共餐每份 80 元 × 40 位長輩 × 一年 75 次＝ 24 萬，正好是「社區共餐」提案的食材預算。可以改數字試試看。</p>
+  <p class="fbig">預算不是寫<s>「我要多少錢」</s>，<br>是寫<mark style="background:linear-gradient(transparent 55%,color-mix(in srgb,var(--sun) 75%,transparent) 55%);color:inherit">「我要做什麼，所以需要多少」</mark>。</p>
+ </div>
+</section>
+
+<section class="band go">
+ <div class="wrap">
+  <h2>謝謝大家這學期的參與！</h2>
+  <p class="thx">期待透過這堂課的學習，大家未來在提案地方創生時，都能有更明確的方向：先找到真正的問題、用證據說話、把預算算清楚，也更能替地方找出真正可行的解方。願每一個提案，都能讓更多人在這裡好好生活下去。</p>
+  <h3 class="nxt">最後一個任務：帶著這些問題，進入預算審查</h3>
+  <ul class="checks"><li>這是誰的問題？</li><li>證據是事實，還是推測？</li><li>能讓人靠這裡生活下去嗎？</li><li>預算算得出來嗎？</li></ul>
+  <a class="gobtn" href="#review">進入預算審查</a>
+ </div>
+</section>
+</div>
+<div id="revView" hidden>
 
 <style>
 .top{padding-bottom:0}
@@ -65,7 +221,7 @@ button{cursor:pointer}
  <div class="wrap">
   <div class="hero">
    <div>
-    <span class="tag">課程最後一天・角色扮演</span>
+    <a class="back" href="#">← 回到課程總結</a><br><span class="tag">課程最後一天・角色扮演</span>
     <h1>利他行動 168<br><em>審查會</em></h1>
     <p class="lead">你們是國發會「地方創生利他行動 168」專案的<b>審查委員</b>。專案精神是「利他行動、共好實踐」，每個團隊一年最高可獲得 <b>68 萬元</b>獎勵金。這個分區只剩 <b>340 萬元</b>，但 8 個青年團隊一共申請了 <b>505 萬元</b>。請依三大面向替每案打分數，再決定每隊獲得多少獎勵金，並寫下理由。</p>
     <div class="meta"><label for="g">委員姓名<input id="g" placeholder="例如：王小明" autocomplete="name"></label></div>
@@ -251,6 +407,7 @@ svg text{font:13px "Noto Sans TC",sans-serif;fill:var(--ink);paint-order:stroke;
  </div>
 </section>
 
+</div>
 <form name="review" data-netlify="true" netlify-honeypot="bot-field" hidden>
  <input name="bot-field">
  <input name="name">
@@ -286,6 +443,12 @@ svg text{font:13px "Noto Sans TC",sans-serif;fill:var(--ink);paint-order:stroke;
 
 
 <script>
+{const route=()=>{const r=location.hash==='#review';document.getElementById('sumView').hidden=r;document.getElementById('revView').hidden=!r};
+ route();window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+ const fu=document.getElementById('fu'),fq=document.getElementById('fq'),fn=document.getElementById('fn'),fo=document.getElementById('fo');
+ const calc=()=>{const v=(+fu.value||0)*(+fq.value||0)*(+fn.value||0);fo.textContent=v.toLocaleString('zh-TW')+' 元'+(v>=10000?`（約 ${Math.round(v/1000)/10} 萬）`:'')};
+ [fu,fq,fn].forEach(x=>x.addEventListener('input',calc));calc();}
+
 {
 const B=340,KEY='dc-review-168';
 const W=[
