@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>利他行動168審查會</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, playful classroom game, still clear to use
+   IDEA an illustrated island map of local revitalisation: little towns, fields, boats, people working together
+   PICTURE a flat-colour island scene in the header, plus the budget bar that fills with each team's colour
+   COLOUR sea-mint ground with paper grain, white cards, lime and leaf greens, sunny yellow, coral accent
+   TYPE Huninn (rounded) for titles and figures, Noto Sans TC for text
+   LAYOUT title and name at left, island at right; budget card under it; team cards in one or two columns */
+:root{color-scheme:light dark;--bg:light-dark(#e4f1ef,#0f2329);--card:light-dark(#ffffff,#163039);--ink:light-dark(#1d3a48,#e9f4f2);--mute:light-dark(#4f6a74,#a7c1c4);--line:light-dark(#cfe2df,#2a4952);--panel:light-dark(#eef7f5,#1c3b45);--seal:light-dark(#e2523b,#ff8a73);--ind:light-dark(#1d6f74,#7fd3cf);--ind2:light-dark(#18777c,#86d8d3);--leaf:light-dark(#b9d765,#5f7f2c);--sun:#f6c445}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;line-height:1.2;text-wrap:balance;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ind2);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:8px 32px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;background:var(--sun);color:#3b2a00;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700;margin-bottom:12px}
+.top h1{font-size:clamp(34px,5.4vw,54px)}
+.top h1 em{font-style:normal;color:var(--seal)}
+.lead{max-width:60ch;margin:12px 0 0;font-size:17px}
+.lead b{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--sun) 70%,transparent) 60%);font-weight:700}
+.meta{margin-top:18px}
+.meta label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700}
+.meta input{width:min(260px,100%);height:48px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:var(--card);font-size:16px;box-shadow:3px 3px 0 var(--ink)}
+.isle{width:100%;height:auto;display:block;max-height:380px}
+.balloon{animation:float 5s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-12px)}}
+.ledger{margin-top:12px;background:var(--card);border:2px solid var(--ink);border-radius:24px;box-shadow:5px 5px 0 var(--ink);padding:clamp(16px,2.5vw,26px);position:relative;z-index:1}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px 24px;margin-bottom:16px}
+.figs div{display:flex;flex-direction:column}
+.figs small{color:var(--mute);font-size:14px;font-weight:700}
+.figs strong{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;font-size:clamp(30px,4.6vw,46px);line-height:1.1}
+.figs strong span{font-family:"Noto Sans TC",sans-serif;font-size:16px;margin-inline-start:4px}
+.figs .warn{color:var(--seal)}
+.bar{position:relative;height:64px;border-radius:999px;background:repeating-linear-gradient(135deg,var(--panel) 0 10px,var(--card) 10px 20px);border:2px solid var(--ink);display:flex;overflow:hidden}
+.seg{height:100%;background:var(--c);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;border-inline-end:2px solid var(--card);transition:width .35s cubic-bezier(.3,1.4,.5,1)}
+.cap{position:absolute;top:0;bottom:0;width:4px;background:var(--seal)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px;padding:0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none;font-size:14px}
+.legend li{background:var(--panel);border-radius:999px;padding:3px 12px 3px 6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin-inline-end:6px;vertical-align:-2px}
+.sample{font-size:13px;color:var(--mute);margin:14px 0 0}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <span class="tag">課程最後一天・角色扮演</span>
+    <h1>利他行動 168<br><em>審查會</em></h1>
+    <p class="lead">你們是國發會「地方創生利他行動 168」專案的<b>審查委員</b>。專案精神是「利他行動、共好實踐」，每個團隊一年最高可獲得 <b>68 萬元</b>獎勵金。這個分區只剩 <b>340 萬元</b>，但 8 個青年團隊一共申請了 <b>505 萬元</b>。請依三大面向替每案打分數，再決定每隊獲得多少獎勵金，並寫下理由。</p>
+    <div class="meta"><label for="g">委員姓名<input id="g" placeholder="例如：王小明" autocomplete="name"></label></div>
+   </div>
+   <svg class="isle" viewBox="0 0 520 380" role="img" aria-label="插畫：一座小島上有稻田、房子、樹和一起合作的人，海上有船和熱氣球">
+    <defs><clipPath id="ic"><path d="M64 214C52 160 116 118 188 108C250 58 344 66 404 98C466 122 486 184 454 226C424 276 332 296 250 290C168 296 84 266 64 214Z"/></clipPath><g id="tree"><rect x="-3" y="0" width="6" height="16" rx="2" fill="#7a5a3a"/><circle cx="0" cy="-6" r="13" fill="#3f8f5a"/><circle cx="-4" cy="-10" r="5" fill="#5fae6f"/></g>
+    <g id="house"><rect x="0" y="0" width="34" height="26" rx="3" fill="#fff"/><path d="M-4 2L17-16L38 2Z" fill="#f26b4f"/><rect x="12" y="12" width="10" height="14" rx="2" fill="#2a9d9f"/></g>
+    </defs>
+    <g fill="#fff" opacity=".9"><ellipse cx="96" cy="64" rx="38" ry="16"/><ellipse cx="122" cy="54" rx="24" ry="16"/><ellipse cx="430" cy="300" rx="30" ry="12"/></g>
+    <path d="M64 236C52 182 116 140 188 130C250 80 344 88 404 120C466 144 486 206 454 248C424 298 332 318 250 312C168 318 84 288 64 236Z" fill="#6fb9b6"/>
+    <path d="M64 214C52 160 116 118 188 108C250 58 344 66 404 98C466 122 486 184 454 226C424 276 332 296 250 290C168 296 84 266 64 214Z" fill="#c4dc6e"/>
+    <g clip-path="url(#ic)">
+     <path d="M40 200L240 300L40 330Z" fill="#f8e6a6"/>
+     <g stroke="#f2c64b" stroke-width="6" stroke-linecap="round"><path d="M50 222L200 292"/><path d="M50 246L160 296"/><path d="M50 270L120 300"/></g>
+     <path d="M300 60C380 70 470 120 470 200L360 170C330 130 300 100 300 60Z" fill="#7fb85a"/>
+     <path d="M250 180C290 170 330 190 340 220C320 240 270 240 250 220Z" fill="#7ec9e6"/>
+     <path d="M262 206Q282 196 300 208M300 218Q318 208 330 218" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <use href="#tree" x="370" y="128"/><use href="#tree" x="400" y="150"/><use href="#tree" x="345" y="150"/><use href="#tree" x="420" y="190"/><use href="#tree" x="150" y="140"/>
+    <use href="#house" x="196" y="140"/><use href="#house" x="240" y="122"/><use href="#house" x="352" y="222"/>
+    <g transform="translate(176 206)">
+     <path d="M20 10Q34 4 48 10M58 10Q72 4 86 10" stroke="#1d3a48" stroke-width="5" fill="none" stroke-linecap="round"/>
+     <circle cx="14" cy="-8" r="9" fill="#f3c7a4"/><path d="M14-18a10 9 0 0 1 10 8H4a10 9 0 0 1 10-8Z" fill="#1d3a48"/><rect x="3" y="2" width="22" height="34" rx="10" fill="#f26b4f"/>
+     <circle cx="53" cy="-8" r="9" fill="#d9a77f"/><path d="M44-10a9 9 0 0 1 18 0Z" fill="#6b3f2a"/><rect x="42" y="2" width="22" height="34" rx="10" fill="#2a9d9f"/>
+     <circle cx="92" cy="-8" r="9" fill="#f3c7a4"/><rect x="83" y="-20" width="18" height="7" rx="3" fill="#f6c445"/><rect x="81" y="2" width="22" height="34" rx="10" fill="#e86f9a"/>
+    </g>
+    <g transform="translate(70 318)"><path d="M0 0H90L76 22H12Z" fill="#fff"/><rect x="20" y="-18" width="44" height="18" rx="4" fill="#f6c445"/><rect x="28" y="-12" width="8" height="7" rx="2" fill="#2a9d9f"/><rect x="44" y="-12" width="8" height="7" rx="2" fill="#2a9d9f"/><path d="M-6 30Q10 22 26 30T58 30T90 30" stroke="#8fcfcb" stroke-width="3" fill="none"/></g>
+    <g class="balloon"><g transform="translate(456 70)"><path d="M0-34C20-34 30-18 30-4C30 14 10 24 4 34H-4C-10 24-30 14-30-4C-30-18-20-34 0-34Z" fill="#f6c445"/><path d="M0-34C9-34 13-18 13-4C13 14 5 24 3 34H-3C-5 24-13 14-13-4C-13-18-9-34 0-34Z" fill="#f26b4f"/><rect x="-7" y="40" width="14" height="11" rx="3" fill="#b9733f"/><path d="M-4 34L-6 40M4 34L6 40" stroke="#1d3a48" stroke-width="1.5"/></g></g>
+    <g stroke="#1d3a48" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M220 40q6-6 12 0q6-6 12 0"/><path d="M256 26q5-5 10 0q5-5 10 0"/></g>
+   </svg>
+  </div>
+  <div class="ledger" aria-live="polite">
+   <div class="figs">
+    <div><small>已分配</small><strong class="num" id="fUsed">0<span>萬</span></strong></div>
+    <div><small id="fRemL">剩餘預算</small><strong class="num" id="fRem">340<span>萬</span></strong></div>
+    <div><small>完成評分</small><strong class="num" id="fDone">0<span>/ 8 案</span></strong></div>
+   </div>
+   <div class="bar" id="bar"></div>
+   <div class="axis"><span>0</span><span id="axMax">總預算 340 萬</span></div>
+   <ul class="legend" id="legend"></ul>
+  </div>
+  <p class="sample">改編自國發會「地方創生利他行動 168」專案：獎勵金上限、三大評估面向依官方公告；8 件提案、分區預算與面向權重為教學用的虛構設定。</p>
+ </div>
+</header>
+
+<style>
+.sbar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--ink);font-weight:700;padding:8px max(5vw,16px);display:flex;align-items:center;gap:14px;font-size:14px}
+.sbar .mini{flex:1;height:10px;border-radius:5px;background:var(--panel);display:flex;overflow:hidden;max-width:520px}
+.sbar .mini i{display:block;height:100%;background:var(--c)}
+.sbar b.over{color:var(--seal)}
+</style>
+<div class="sbar"><span>剩餘 <b class="num" id="sRem">340 萬</b></span><div class="mini" id="sMini"></div><span class="num" id="sDone">評分 0/8</span></div>
+
+<style>
+.rub h2{font-size:clamp(24px,3vw,32px)}
+.rlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+.rlist li{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:14px 16px;box-shadow:4px 4px 0 var(--leaf)}
+.rlist b{display:block;font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;font-size:20px}
+.rlist b span{color:var(--seal);margin-inline-start:6px}
+.rlist p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.scale{margin:14px 0 0;color:var(--mute);font-size:15px}
+</style>
+<section class="band rub">
+ <div class="wrap">
+  <h2>評分標準：三大面向，滿分 100 分</h2>
+  <ul class="rlist" id="rlist"></ul>
+  <p class="scale">每個面向給 1 到 5 分：1 很弱、2 偏弱、3 普通、4 不錯、5 非常好。系統會依權重換算成總分。審查時別忘了專案的核心：這個行動是「利他、共好」，還是只對團隊自己有利？</p>
+ </div>
+</section>
+
+<style>
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px;padding-top:0}
+.card{border:2px solid var(--ink);border-top:12px solid var(--c);border-radius:24px;padding:clamp(16px,2.4vw,24px);display:flex;flex-direction:column;gap:14px;background:var(--card);box-shadow:5px 5px 0 var(--c)}
+.ch{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ch h3{font-size:22px}
+.ch p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.req{text-align:end;flex:none}
+.req small{display:block;color:var(--mute);font-size:13px}
+.req b{font-size:22px}
+.desc{margin:0}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pr div{background:var(--panel);border-radius:16px;padding:10px 12px}
+.pr h4{margin:0 0 4px;font-size:14px}
+.pr .p h4{color:var(--ind2)}.pr .r h4{color:var(--seal)}
+.pr ul{margin:0;padding-inline-start:1.1em;font-size:15px}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:4px 0;border-bottom:1px solid var(--line)}
+.crit span small{color:var(--mute);margin-inline-start:6px;font-size:13px}
+.sc{display:flex;gap:4px}
+.sc button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-weight:700;transition:transform .15s}
+.sc button:hover{border-color:var(--c)}
+.sc button[aria-pressed=true]{background:var(--c);border-color:var(--ink);color:#fff;transform:scale(1.08)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tot b{font-size:32px;font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;color:var(--c)}
+.tot b.na{font-size:16px;font-family:inherit;color:var(--mute);font-weight:500}
+.al{background:var(--panel);border-radius:18px;padding:12px 14px;display:grid;gap:10px}
+.al label{font-weight:500}
+.alrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.alrow input[type=range]{flex:1 1 200px;accent-color:var(--c);height:44px}
+.alrow input[type=number]{width:7.5em;height:44px;padding:0 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:16px;text-align:end}
+.q{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.q button{height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.q button:hover{border-color:var(--c)}
+.q span{margin-inline-start:auto;color:var(--mute);font-size:14px}
+.card textarea{width:100%;min-height:76px;padding:10px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:16px;resize:vertical}
+@media(max-width:600px){.pr{grid-template-columns:minmax(0,1fr)}.crit{grid-template-columns:minmax(0,1fr)}.sc{justify-content:space-between}.sc button{width:48px;height:48px}}
+</style>
+<section class="band" aria-label="提案">
+ <div class="wrap list" id="list"></div>
+</section>
+
+<style>
+.res{background:color-mix(in srgb,var(--leaf) 28%,var(--bg))}
+.res h2{font-size:clamp(26px,3.4vw,36px)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:20px}
+@media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:18px 20px;box-shadow:4px 4px 0 var(--ink)}
+.box h3{font-size:19px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td.r,th.r{text-align:end}
+td i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-inline-end:6px}
+.flags{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.flags li{padding:10px 14px;border-radius:14px;border-inline-start:4px solid var(--ind2);background:var(--panel);font-size:15px}
+.flags li.bad{border-color:var(--seal)}
+.flags li.ok{border-color:#3d8b4f}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Noto Sans TC",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cap2{font-size:14px;color:var(--mute);margin:6px 0 0}
+#out{width:100%;min-height:180px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-size:15px;line-height:1.6}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.btn{height:44px;padding:0 20px;border-radius:999px;font-weight:700;border:1px solid var(--ind2);background:var(--ind2);color:#fff;font-weight:500}
+:root[data-theme=dark] .btn{color:#0f1a3d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#0f1a3d}}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+#msg{font-size:14px;color:var(--mute)}
+.sub .note{margin:0 0 4px;color:var(--mute);font-size:15px}
+.btn.big{height:56px;padding:0 32px;font-size:18px;background:var(--seal);border:2px solid var(--ink);color:#fff;box-shadow:4px 4px 0 var(--ink)}
+.btn.big:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.55;cursor:default}
+#smsg{font-size:15px}#smsg.ok{color:#2f7d45}#smsg.bad{color:var(--seal)}
+.rec{margin-top:16px}.rec summary{cursor:pointer;color:var(--ind2);min-height:44px;display:flex;align-items:center}
+.adm{border-top:6px dashed var(--ind)}
+.adm h2{font-size:clamp(24px,3vw,32px)}
+.adm .sum{color:var(--mute);margin:6px 0 16px}
+.adm table{min-width:640px}
+.adm td button{height:36px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.adm details{margin-top:10px}
+.adm .cm{font-size:14px;color:var(--mute);margin:2px 0 0}
+.disc ol{margin:0;padding-inline-start:1.3em;display:grid;gap:6px}
+</style>
+<section class="band res">
+ <div class="wrap">
+  <h2 id="resT">審查結果</h2>
+  <div class="rgrid">
+   <div style="display:grid;gap:24px;align-content:start">
+    <div class="box"><h3>排名與補助</h3><div class="scroll"><table class="stack"><thead><tr><th>排名</th><th>提案</th><th class="r">分數</th><th class="r">補助</th><th class="r">比例</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+    <div class="box"><h3>審查提醒</h3><ul class="flags" id="flags"></ul></div>
+   </div>
+   <div style="display:grid;gap:24px;align-content:start">
+    <div class="box"><h3>分數高的，補助也比較多嗎？</h3><div class="fig"><svg id="plot" role="img" aria-label="分數與補助比例散佈圖"></svg></div><p class="cap2">橫軸是總分，縱軸是補助占申請金額的比例。點離虛線越遠，越需要說明理由。</p></div>
+   </div>
+  </div>
+  <div class="rgrid">
+   <div class="box sub"><h3>送出審查結果</h3><p class="note">確認姓名、分數和獎勵金都沒問題後按下送出，老師就能在後台看到。請只送出一次；如果真的要修改，再送一次時老師會以最後一筆為準。</p><div class="acts"><button class="btn big" id="submit" type="button">送出審查結果</button><span id="smsg" role="status"></span></div>
+    <details class="rec"><summary>查看或複製審查紀錄</summary><textarea id="out" readonly aria-label="審查紀錄"></textarea><div class="acts"><button class="btn ghost" id="copy" type="button">複製審查紀錄</button><button class="btn ghost" id="reset" type="button">全部清除</button><span id="msg"></span></div></details></div>
+   <div class="box disc"><h3>課堂討論題</h3><ol>
+    <li>你們沒有給獎勵金（或給最少）的是哪一案？理由是什麼？</li>
+    <li>「咖啡館品牌升級」做得很好，為什麼不一定適合這個專案？「利他」要怎麼判斷？</li>
+    <li>「市集嘉年華」熱鬧又有人潮，它的鏈結力和影響力在活動結束後還剩多少？</li>
+    <li>只拿到部分獎勵金的團隊，應該保留哪些行動、刪掉哪些？</li>
+    <li>和其他組比較，意見差最多的是哪一案？為什麼會有這個差異？</li>
+   </ol></div>
+  </div>
+ </div>
+</section>
+
+<form name="review" data-netlify="true" netlify-honeypot="bot-field" hidden>
+ <input name="bot-field">
+ <input name="name">
+ <input name="used">
+ <input name="remaining">
+ <input name="submitted_at">
+ <input name="farm_score">
+ <input name="farm_amount">
+ <textarea name="farm_note"></textarea>
+ <input name="care_score">
+ <input name="care_amount">
+ <textarea name="care_note"></textarea>
+ <input name="cat_score">
+ <input name="cat_amount">
+ <textarea name="cat_note"></textarea>
+ <input name="cafe_score">
+ <input name="cafe_amount">
+ <textarea name="cafe_note"></textarea>
+ <input name="meal_score">
+ <input name="meal_amount">
+ <textarea name="meal_note"></textarea>
+ <input name="sea_score">
+ <input name="sea_amount">
+ <textarea name="sea_note"></textarea>
+ <input name="fair_score">
+ <input name="fair_amount">
+ <textarea name="fair_note"></textarea>
+ <input name="move_score">
+ <input name="move_amount">
+ <textarea name="move_note"></textarea>
+ <textarea name="record"></textarea>
+</form>
+
+
+<script>
+{
+const B=340,KEY='dc-review-168';
+const W=[
+ {n:'鏈結力',w:35,q:'能否串聯在地產業、社群、企業與公私部門，擴大跨域協作？'},
+ {n:'影響力',w:35,q:'是否利他、帶動地方共好？成果能否擴散、兼顧公益與永續？'},
+ {n:'實踐力',w:30,q:'行動是否具體可落地？團隊有沒有能力、經費規劃合理嗎？'}];
+const C=['#2a9d9f','#f26b4f','#6aa337','#e0a21b','#e2689a','#3f7fbf','#8e6bbf','#c27a3a'];
+const P=[
+ {id:'farm',s:'農機',name:'青農共享農機互助站',place:'稻香廊道・米鄉',team:'青農合作社（6 人）',req:68,d:'建立共享農機與代耕排班系統，讓小農和高齡農民不必各自買昂貴農機，並開辦青農技術交流課。',p:['已串聯農會、2 家農機行與 30 戶小農','直接回應農村缺工與產業韌性','每季公開成果報告'],r:['農機維修與調度需要專人','雨季排班容易衝突']},
+ {id:'care',s:'接駁',name:'山村共乘接駁＋長照送餐',place:'山城廊道・高齡山村',team:'社區發展協會＋返鄉青年',req:68,d:'用社區共乘車隊載長輩看診，回程順路送餐，並培訓在地青年擔任司機與關懷員。',p:['串聯衛生所、長照據點與 2 家餐廳','解決公車班次少的交通缺口','有明確服務人次目標'],r:['車輛保險與司機人力成本高','一年後的營運經費尚未確定']},
+ {id:'cat',s:'石虎',name:'石虎友善農田行動',place:'淺山廊道・丘陵農村',team:'生態保育青年團隊',req:60,d:'輔導農民改用友善耕作、設置生態監測相機，並把友善米推給企業作為員工禮盒。',p:['和保育團體、農改場合作','已有 1 家企業承諾採購','兼顧物種保育和農民收入'],r:['農民轉型初期產量下降','需要說服更多農戶加入']},
+ {id:'cafe',s:'咖啡館',name:'自家咖啡館品牌升級',place:'海線廊道・老街',team:'咖啡館經營者（2 人）',req:68,d:'重新裝潢店面、拍攝品牌影片、投放網路廣告，打造成老街的網美咖啡館。',p:['團隊經營能力強、營收穩定','可能增加老街人潮'],r:['經費多用在自家裝潢與廣告','和社區、其他店家幾乎沒有合作','利他、公益性不明確']},
+ {id:'meal',s:'共餐',name:'社區共餐與青銀共學',place:'平原廊道・農村社區',team:'社區發展協會',req:50,d:'每週兩次社區共餐，由長輩教料理、學生教手機與數位工具，促進世代交流。',p:['經費需求低、立即可執行','社區居民參與度高','照顧獨居長者'],r:['和產業連結弱','規模不大，擴散性有限']},
+ {id:'sea',s:'海廢',name:'漁村海廢再製工坊',place:'海岸廊道・小漁村',team:'返鄉青年工作室（4 人）',req:68,d:'組織居民定期淨灘，把廢漁網再製成文創商品，和企業 ESG 合作舉辦員工淨灘與工作坊。',p:['已與 2 家企業、漁會洽談合作','創造漁村婦女的兼職收入','環境、社會、經濟三方兼顧'],r:['再製設備需要技術支援','商品銷路仍待驗證']},
+ {id:'fair',s:'市集',name:'週末市集嘉年華',place:'河港廊道・小鎮',team:'外地活動策展公司',req:68,d:'在河濱舉辦兩場大型週末市集，邀請網紅與表演團體，預估吸引 2 萬人次。',p:['短期人潮與曝光度高','有專業團隊執行'],r:['七成經費用在場地、舞台和表演','攤商多半來自外地','活動結束後沒有後續行動']},
+ {id:'move',s:'移居',name:'空屋盤點與移居媒合',place:'溫泉廊道・小鎮',team:'在地青年（3 人）',req:55,d:'盤點鎮上閒置空屋、訪談屋主，建立移居諮詢窗口與「試住一個月」計畫。',p:['回應人口外流問題','鎮公所願意提供資料'],r:['屋主意願尚未確認','團隊沒有不動產相關經驗','合作夥伴還不明確']}];
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('zh-TW');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blank=()=>{const s={},a={},n={};P.forEach(p=>{s[p.id]=W.map(()=>0);a[p.id]=0;n[p.id]=''});return{g:'',s,a,n}};
+let st=blank();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const valid=d=>d&&d.s&&d.a&&d.n&&P.every(p=>Array.isArray(d.s[p.id])&&d.s[p.id].length===W.length&&typeof d.a[p.id]==='number');
+const score=id=>{const v=st.s[id];if(v.some(x=>!x))return null;return Math.round(v.reduce((t,x,i)=>t+x*W[i].w,0)/5)};
+const used=()=>P.reduce((t,p)=>t+st.a[p.id],0);
+
+$('rlist').innerHTML=W.map(w=>`<li><b>${w.n}<span>${w.w}%</span></b><p>${w.q}</p></li>`).join('');
+$('legend').innerHTML=P.map((p,i)=>`<li style="--c:${C[i]}"><i></i>${p.s}・${fmt(p.req)} 萬</li>`).join('');
+$('list').innerHTML=P.map((p,i)=>`<article class="card" id="c-${p.id}" style="--c:${C[i]}">
+ <div class="ch"><div><h3>${p.name}</h3><p>${p.place}｜${p.team}</p></div><div class="req"><small>申請金額</small><b class="num">${fmt(p.req)} 萬</b></div></div>
+ <p class="desc">${p.d}</p>
+ <div class="pr"><div class="p"><h4>亮點</h4><ul>${p.p.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="r"><h4>風險</h4><ul>${p.r.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+ <div>${W.map((w,k)=>`<div class="crit"><span>${w.n}<small>${w.w}%</small></span><div class="sc" role="group" aria-label="${p.name}・${w.n}">${[1,2,3,4,5].map(v=>`<button type="button" data-p="${p.id}" data-k="${k}" data-v="${v}" aria-pressed="false">${v}</button>`).join('')}</div></div>`).join('')}</div>
+ <div class="tot"><span>總分</span><b id="t-${p.id}" class="na">尚未評完</b></div>
+ <div class="al"><label for="r-${p.id}">獎勵金（萬元）</label>
+  <div class="alrow"><input type="range" id="r-${p.id}" data-p="${p.id}" min="0" max="${p.req}" step="1" value="0"><input type="number" id="n-${p.id}" data-p="${p.id}" min="0" max="${p.req}" step="1" value="0" inputmode="numeric" aria-label="${p.name}獎勵金"></div>
+  <div class="q"><button type="button" data-p="${p.id}" data-q="0">不補助</button><button type="button" data-p="${p.id}" data-q=".5">補助一半</button><button type="button" data-p="${p.id}" data-q="1">全額補助</button><span id="pc-${p.id}" class="num">0%</span></div>
+ </div>
+ <label for="m-${p.id}">審查意見</label><textarea id="m-${p.id}" data-p="${p.id}" placeholder="為什麼給這個分數和金額？有什麼建議？"></textarea>
+</article>`).join('');
+
+const setA=(id,v)=>{const p=P.find(x=>x.id===id);v=Math.max(0,Math.min(p.req,Math.round(+v||0)));st.a[id]=v};
+const list=$('list');
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.p;
+ if(b.dataset.v){const k=+b.dataset.k,v=+b.dataset.v;st.s[id][k]=st.s[id][k]===v?0:v}
+ else if(b.dataset.q){const p=P.find(x=>x.id===id);setA(id,p.req*+b.dataset.q)}
+ update()});
+list.addEventListener('input',e=>{const t=e.target,id=t.dataset.p;if(!id)return;
+ if(t.type==='range'){setA(id,t.value);update()}
+ else if(t.type==='number'){const p=P.find(x=>x.id===id);st.a[id]=Math.max(0,Math.min(p.req,+t.value||0));update(true)}
+ else if(t.tagName==='TEXTAREA'){st.n[id]=t.value;update(true)}});
+list.addEventListener('change',e=>{const t=e.target;if(t.type==='number'){setA(t.dataset.p,t.value);update()}});
+$('g').addEventListener('input',e=>{st.g=e.target.value;update(true)});
+
+function flagsOf(){
+ const f=[],u=used(),done=P.filter(p=>score(p.id)!==null);
+ if(u>B)f.push(['bad',`超出總預算 ${fmt(u-B)} 萬，請刪減補助金額。`]);
+ if(done.length<P.length)f.push(['',`還有 ${P.length-done.length} 案尚未評完五項分數。`]);
+ P.forEach(p=>{const s=score(p.id),a=st.a[p.id];if(s===null)return;
+  if(s<60&&a>0)f.push(['bad',`「${p.name}」只有 ${s} 分，卻獲得 ${fmt(a)} 萬補助，請說明理由。`]);
+  if(s>=80&&a===0)f.push(['bad',`「${p.name}」拿到 ${s} 分卻沒有補助，請說明理由。`])});
+ let inv=0;
+ done.forEach(x=>done.forEach(y=>{if(inv>=3||x===y)return;const sx=score(x.id),sy=score(y.id),rx=st.a[x.id]/x.req,ry=st.a[y.id]/y.req;
+  if(sx>=sy+10&&rx+.15<ry){inv++;f.push(['',`「${x.name}」分數比「${y.name}」高，補助比例卻比較低。`])}}));
+ if(done.length===P.length&&u<B)f.push(['',`還有 ${fmt(B-u)} 萬沒有分配。要保留還是再分配？請說明。`]);
+ if(!f.length)f.push(['ok','分數和補助一致，預算也剛好用完。可以準備上台報告理由了。']);
+ return f}
+
+function draw(){
+ const s=$('plot'),Wd=s.clientWidth,H=s.clientHeight;if(!Wd||!H)return;
+ const m={l:44,r:16,t:14,b:36},iw=Wd-m.l-m.r,ih=H-m.t-m.b;
+ const X=v=>m.l+(v-20)/80*iw,Y=v=>m.t+ih-v*ih;
+ const sm=Wd<520;let g='';
+ [20,40,60,80,100].forEach((v,i)=>{if(sm&&i%2)return;g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--line)"/><text x="${X(v)}" y="${H-14}" text-anchor="middle">${v}</text>`});
+ [0,.5,1].forEach(v=>{g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v*100}%</text>`});
+ g+=`<line x1="${X(40)}" y1="${Y(0)}" x2="${X(100)}" y2="${Y(1)}" stroke="var(--mute)" stroke-dasharray="5 5"/>`;
+ const pts=P.map((p,i)=>({p,i,s:score(p.id)})).filter(o=>o.s!==null);
+ if(!pts.length)g+=`<text x="${m.l+iw/2}" y="${m.t+ih/2}" text-anchor="middle" style="fill:var(--mute)">完成評分後，提案會出現在這裡</text>`;
+ pts.forEach(o=>{const cx=X(o.s),cy=Y(st.a[o.p.id]/o.p.req),right=cx<m.l+iw-60;
+  g+=`<circle cx="${cx}" cy="${cy}" r="8" fill="${C[o.i]}" stroke="var(--bg)" stroke-width="2"/><text x="${cx+(right?12:-12)}" y="${cy+4}" text-anchor="${right?'start':'end'}">${o.p.s}</text>`});
+ s.innerHTML=g}
+const ro=new ResizeObserver(draw);ro.observe($('plot'));
+
+function update(quiet){
+ const u=used(),rem=B-u,den=Math.max(B,u);
+ P.forEach(p=>{const id=p.id,c=$('c-'+id);
+  c.querySelectorAll('.sc button').forEach(b=>b.setAttribute('aria-pressed',st.s[id][+b.dataset.k]===+b.dataset.v));
+  const s=score(id),t=$('t-'+id);t.textContent=s===null?'尚未評完':s+' 分';t.className=s===null?'na':'';
+  $('r-'+id).value=st.a[id];if(document.activeElement!==$('n-'+id))$('n-'+id).value=st.a[id];
+  $('pc-'+id).textContent=Math.round(st.a[id]/p.req*100)+'%';
+  const m=$('m-'+id);if(document.activeElement!==m&&m.value!==st.n[id])m.value=st.n[id]});
+ $('bar').innerHTML=P.map((p,i)=>{const w=st.a[p.id]/den*100;return w?`<div class="seg" style="--c:${C[i]};width:${w}%" title="${p.name} ${fmt(st.a[p.id])} 萬">${w>7?p.s:''}</div>`:''}).join('')+(u>B?`<div class="cap" style="left:calc(${B/den*100}% - 1px)"></div>`:'');
+ $('axMax').textContent=u>B?`${fmt(u)} 萬（預算線 340）`:'總預算 340 萬';
+ $('fUsed').innerHTML=`${fmt(u)}<span>萬</span>`;
+ $('fRemL').textContent=rem<0?'超出預算':'剩餘預算';
+ $('fRem').innerHTML=`${fmt(Math.abs(rem))}<span>萬</span>`;$('fRem').className='num'+(rem<0?' warn':'');
+ const done=P.filter(p=>score(p.id)!==null).length;
+ $('fDone').innerHTML=`${done}<span>/ ${P.length} 案</span>`;
+ $('sRem').textContent=rem<0?`超支 ${fmt(-rem)} 萬`:`${fmt(rem)} 萬`;$('sRem').className='num'+(rem<0?' over':'');
+ $('sMini').innerHTML=P.map((p,i)=>`<i style="--c:${C[i]};width:${st.a[p.id]/den*100}%"></i>`).join('');
+ $('sDone').textContent=`評分 ${done}/${P.length}`;
+ const rank=P.map((p,i)=>({p,i,s:score(p.id)})).sort((a,b)=>(b.s??-1)-(a.s??-1));
+ $('tb').innerHTML=rank.map((o,k)=>`<tr style="--c:${C[o.i]}"><td>${o.s===null?'–':k+1}</td><td><i></i>${o.p.name}</td><td class="r num">${o.s??'未評'}</td><td class="r num">${fmt(st.a[o.p.id])} 萬</td><td class="r num">${Math.round(st.a[o.p.id]/o.p.req*100)}%</td></tr>`).join('');
+ $('flags').innerHTML=flagsOf().map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('');
+ $('resT').textContent=st.g.trim()?`審查結果：${st.g.trim()} 委員`:'審查結果';
+ $('out').value=`【利他行動168 審查紀錄】\n委員：${st.g.trim()||'（未填）'}\n分區預算 340 萬｜已分配 ${fmt(u)} 萬｜${rem<0?'超支 '+fmt(-rem):'剩餘 '+fmt(rem)} 萬\n\n`+rank.map((o,k)=>`${o.s===null?'-':k+1}. ${o.p.name}\n   分數：${o.s??'未評完'}｜補助：${fmt(st.a[o.p.id])} / ${fmt(o.p.req)} 萬（${Math.round(st.a[o.p.id]/o.p.req*100)}%）\n   意見：${st.n[o.p.id].trim()||'（未填）'}`).join('\n');
+ draw();save()}
+
+$('copy').addEventListener('click',()=>{const t=$('out').value;
+ const ok=()=>{$('msg').textContent='已複製，可以貼到作業區或傳給老師。'};
+ const fb=()=>{$('out').focus();$('out').select();$('msg').textContent='已選取全文，請長按或按 Ctrl+C 複製。'};
+ try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}});
+let armed=0;
+$('reset').addEventListener('click',e=>{const b=e.currentTarget;
+ if(!armed){armed=setTimeout(()=>{armed=0;b.textContent='全部清除'},3000);b.textContent='再按一次確定清除';return}
+ clearTimeout(armed);armed=0;b.textContent='全部清除';st=blank();$('g').value='';P.forEach(p=>$('m-'+p.id).value='');$('msg').textContent='已清除。';update()});
+
+
+const sub=$('submit'),sm=$('smsg');
+const say=(t,c)=>{sm.textContent=t;sm.className=c||''};
+sub.addEventListener('click',async()=>{
+ const name=st.g.trim(),u=used(),miss=P.filter(p=>score(p.id)===null);
+ if(!name){say('請先在最上面填寫委員姓名。','bad');$('g').focus();return}
+ if(miss.length){say(`還有 ${miss.length} 案沒評完，例如「${miss[0].name}」。`,'bad');return}
+ if(u>B){say(`超出預算 ${fmt(u-B)} 萬，請先刪減再送出。`,'bad');return}
+ sub.disabled=true;say('送出中…');
+ const d=new Date(),f=new URLSearchParams();
+ f.append('form-name','review');f.append('bot-field','');
+ f.append('name',name.slice(0,40));f.append('used',u);f.append('remaining',B-u);
+ f.append('submitted_at',d.toLocaleString('zh-TW'));
+ P.forEach(p=>{f.append(p.id+'_score',score(p.id));f.append(p.id+'_amount',st.a[p.id]);f.append(p.id+'_note',st.n[p.id].slice(0,1000))});
+ f.append('record',$('out').value);
+ try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:f.toString()});
+  if(!r.ok)throw new Error(r.status);
+  say(`已送出（${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}）。謝謝 ${name} 委員！`,'ok')}
+ catch(e){say('送出失敗，請檢查網路後再試一次，或展開下方紀錄複製給老師。','bad')}
+ sub.disabled=false});
+const start=d=>{let x=d&&valid(d)?d:null;if(!x){try{const y=JSON.parse(localStorage.getItem(KEY)||'null');if(valid(y))x=y}catch(e){}}
+ if(x)st=x;$('g').value=st.g||'';P.forEach(p=>$('m-'+p.id).value=st.n[p.id]||'');update()};
+start({});
+}
+</script>
+</body>
+</html>
