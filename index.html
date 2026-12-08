@@ -100,9 +100,9 @@ button{cursor:pointer}
   <svg class="venn" viewBox="0 0 440 420" role="img" aria-label="人口、產業、留下來三個圓圈交疊，交集是生活下去">
    <g opacity=".82"><circle cx="160" cy="160" r="118" fill="#2a9d9f"/><circle cx="280" cy="160" r="118" fill="#f26b4f"/><circle cx="220" cy="262" r="118" fill="#7fb83f"/></g>
    <g fill="none" stroke="#fff" stroke-width="3" opacity=".7"><circle cx="160" cy="160" r="118"/><circle cx="280" cy="160" r="118"/><circle cx="220" cy="262" r="118"/></g>
-   <g fill="#fff" class="lb" text-anchor="middle"><text x="118" y="128">人口</text><text x="322" y="128">產業</text><text x="220" y="336">留下來</text></g>
-   <circle cx="220" cy="196" r="50" fill="#f6c445" stroke="#fff" stroke-width="4"/>
-   <g fill="#3b2a00" class="ct" text-anchor="middle"><text x="220" y="190">生活</text><text x="220" y="215">下去</text></g>
+   <g fill="#fff" class="lb" text-anchor="middle"><text x="118" y="128">人口</text><text x="322" y="128">產業</text><text x="220" y="342">留下來</text></g>
+   <g class="face" transform="translate(118 158)"><circle class="e" cx="-11" cy="0" r="4.5"/><circle class="e" cx="11" cy="0" r="4.5"/><path d="M-6 8Q0 14 6 8" fill="none" stroke="#1d3a48" stroke-width="3" stroke-linecap="round"/><ellipse cx="-20" cy="9" rx="6" ry="3.5" fill="#ff9fb0" opacity=".9"/><ellipse cx="20" cy="9" rx="6" ry="3.5" fill="#ff9fb0" opacity=".9"/></g><g class="face" transform="translate(322 158)"><circle class="e" cx="-11" cy="0" r="4.5"/><circle class="e" cx="11" cy="0" r="4.5"/><path d="M-6 8Q0 14 6 8" fill="none" stroke="#1d3a48" stroke-width="3" stroke-linecap="round"/><ellipse cx="-20" cy="9" rx="6" ry="3.5" fill="#ff9fb0" opacity=".9"/><ellipse cx="20" cy="9" rx="6" ry="3.5" fill="#ff9fb0" opacity=".9"/></g><g class="face" transform="translate(220 292)"><circle class="e" cx="-11" cy="0" r="4.5"/><circle class="e" cx="11" cy="0" r="4.5"/><path d="M-6 8Q0 14 6 8" fill="none" stroke="#1d3a48" stroke-width="3" stroke-linecap="round"/><ellipse cx="-20" cy="9" rx="6" ry="3.5" fill="#ff9fb0" opacity=".9"/><ellipse cx="20" cy="9" rx="6" ry="3.5" fill="#ff9fb0" opacity=".9"/></g><circle cx="220" cy="196" r="50" fill="#f6c445" stroke="#fff" stroke-width="4"/>
+   <ellipse cx="190" cy="214" rx="6" ry="3.5" fill="#ff9fb0"/><ellipse cx="250" cy="214" rx="6" ry="3.5" fill="#ff9fb0"/><g fill="#3b2a00" class="ct" text-anchor="middle"><text x="220" y="190">生活</text><text x="220" y="215">下去</text></g>
   </svg>
  </div>
 </section>
@@ -442,6 +442,50 @@ svg text{font:13px "Noto Sans TC",sans-serif;fill:var(--ink);paint-order:stroke;
 </form>
 
 
+<style>
+/* cute layer: softer pastel, jelly shadows, wavy dividers, little faces */
+:root{--bg:light-dark(#eaf7f3,#12262c);--line:light-dark(#d4e8e3,#2c4a52);--pink:light-dark(#ffd9e1,#5e3540);--soft:color-mix(in srgb,var(--ink) 75%,transparent)}
+.ledger,.box,.card,.rlist li,.route li,.quad div,.real,.rung,.meta input,.tags span,.formula input,.formula output,.note2{border-color:var(--soft)!important;border-radius:28px}
+.meta input,.tags span,.formula output{border-radius:999px}
+.formula input{border-radius:18px}
+.ledger{box-shadow:0 7px 0 #9fd8cf}
+.box{box-shadow:0 7px 0 color-mix(in srgb,var(--ind) 35%,transparent)}
+.rlist li{box-shadow:0 6px 0 var(--leaf)}
+.real{box-shadow:0 6px 0 var(--pink)}
+.meta input,.tags span{box-shadow:0 4px 0 var(--pink)}
+.quad div,.route li{box-shadow:0 6px 0 color-mix(in srgb,var(--c) 60%,transparent)}
+.card{border-top-width:2px!important;border-top-color:var(--soft)!important;background:linear-gradient(color-mix(in srgb,var(--c) 16%,var(--card)) 0 92px,var(--card) 92px);box-shadow:0 7px 0 color-mix(in srgb,var(--c) 55%,transparent)}
+.kick,.tag{transform:rotate(-2.5deg);box-shadow:0 3px 0 #e0a21b}
+.tags span:nth-child(2){transform:rotate(2deg)}.tags span:nth-child(3){transform:rotate(-1.5deg)}
+.sec{border-top:0;position:relative}
+.sec::before{content:"";position:absolute;left:0;right:0;top:-1px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14'%3E%3Cpath d='M0 7Q10 0 20 7T40 7' fill='none' stroke='%239fd8cf' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x}
+.sv h2::after,.rub h2::after,.res h2::after{content:"";display:block;width:84px;height:12px;margin-top:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='12'%3E%3Cpath d='M2 6Q9 0 16 6T30 6T44 6T58 6T72 6T82 6' fill='none' stroke='%23f6c445' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat}
+.go h2::after{margin-inline:auto}
+.btn,.gobtn,.q button,.sc button,.legend li{transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.btn:hover,.gobtn:hover,.q button:hover{transform:translateY(-3px)}
+.sc button:hover{transform:translateY(-2px)}
+.sc button[aria-pressed=true]{animation:pop .32s ease}
+@keyframes pop{50%{transform:scale(1.22)}}
+.btn.big,.gobtn{background:#ff6f7d;border-color:var(--soft)}
+.bar{border-color:var(--soft)}
+.seg{border-inline-end-color:#fff}
+.go{background:light-dark(#2a9d9f,#0f3a40);color:#fff}
+.go h2{color:#fff}
+.thx{color:#eefaf8!important}
+.checks li{background:#ffffff22;border-color:#fff}
+.rung.k,.rung.o{border-style:solid}
+.route li::before{border-radius:46% 54% 50% 50%/55% 45% 55% 45%}
+.sbar{border-bottom:0;box-shadow:0 4px 0 #9fd8cf}
+.face circle.e{fill:#1d3a48}
+.alrow input[type=range]{-webkit-appearance:none;appearance:none;background:transparent}
+.alrow input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,var(--card));border:2px solid var(--line)}
+.alrow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 50%,#000 10%)}
+.alrow input[type=range]::-moz-range-track{height:14px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,var(--card));border:2px solid var(--line)}
+.alrow input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--c);border:3px solid #fff}
+.bt{height:14px}
+
+@media (prefers-reduced-motion:reduce){.sc button[aria-pressed=true]{animation:none}}
+</style>
 <script>
 {const route=()=>{const r=location.hash==='#review';document.getElementById('sumView').hidden=r;document.getElementById('revView').hidden=!r};
  route();window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
